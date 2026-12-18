@@ -370,7 +370,7 @@ function App() {
                   src={imageSrc}
                   alt="设备截图"
                   draggable={false}
-                  class={`block h-full w-full cursor-crosshair touch-none select-none ${
+                  class={`block h-full w-full cursor-default touch-none select-none ${
                     disp ? 'opacity-100' : 'opacity-0'
                   }`}
                   onPointerDown={(e) => {

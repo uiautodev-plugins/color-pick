@@ -2,7 +2,7 @@
   "$schema": "http://localhost:33299/plugin.schema.json",
   "id": "color-pick",
   "name": "取色器",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "屏幕取色：截取设备画面，点击或拖动取像素颜色，显示并复制 HEX / RGB，保留取色历史",
   "homepage": "https://github.com/uiautodev-plugins/color-pick",
   "display": "tab",
