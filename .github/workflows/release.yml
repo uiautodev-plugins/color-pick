@@ -59,9 +59,6 @@ jobs:
           id="$(node -p "require('./plugin.json').id")"
           version="$(node -p "require('./plugin.json').version")"
           zip="dist/${id}-${version}.zip"
-          # 临时诊断
-          echo "token length=${#UIAUTODEV_TOKEN} prefix=${UIAUTODEV_TOKEN:0:12}"
-          printf '%s' "$UIAUTODEV_TOKEN" | sha256sum
           # 注意：直接请求最终地址 download.devsleep.com。get.uiauto.dev 会 307 跳转，
           # curl 跟随跨域重定向时会丢弃 Authorization 头，导致服务端返回 401。
           curl -f -sS -X POST https://download.devsleep.com/api/v1/market/plugins \
