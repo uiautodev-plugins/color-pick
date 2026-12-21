@@ -1,6 +1,6 @@
 name: Release
 
-# 推送 vX.Y.Z tag 时自动构建插件包并发布到 GitHub Release。
+# 推送 vX.Y.Z tag 时自动构建插件包，发布到 GitHub Release 并上传到 UIAuto.dev 插件市场。
 on:
   push:
     tags:
@@ -45,3 +45,22 @@ jobs:
           files: dist/*.zip
           generate_release_notes: true
           name: ${{ github.ref_name }}
+
+      # 令牌所属的 GitHub 账号需在服务端 ADMIN_GITHUB_USERS 中，否则会被拒绝。
+      - name: Publish to UIAuto.dev
+        env:
+          UIAUTODEV_TOKEN: ${{ secrets.UIAUTODEV_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${UIAUTODEV_TOKEN}" ]; then
+            echo "缺少 Actions Secret：UIAUTODEV_TOKEN" >&2
+            exit 1
+          fi
+          id="$(node -p "require('./plugin.json').id")"
+          version="$(node -p "require('./plugin.json').version")"
+          zip="dist/${id}-${version}.zip"
+          curl -f -sS -X POST https://get.uiauto.dev/api/v1/market/plugins \
+            -H "Authorization: Bearer ${UIAUTODEV_TOKEN}" \
+            -F "file=@${zip}" \
+            -F "changelog=${GITHUB_REF_NAME}" \
+            -F "overwrite=true"

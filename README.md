@@ -33,7 +33,7 @@ npx --prefix color-pick uiautodev run -plugin-dir ./color-pick
 
 ## 发布
 
-推送 `v*` 形式的 tag 会自动触发 GitHub Actions，构建插件包并发布到 GitHub Release：
+推送 `v*` 形式的 tag 会自动触发 GitHub Actions，构建插件包，发布到 GitHub Release，并上传到 UIAuto.dev 插件市场：
 
 ```bash
 git tag v1.0.0
@@ -41,3 +41,5 @@ git push origin v1.0.0
 ```
 
 tag 需与 `plugin.json` 中的 `version` 一致（`v` + version）。
+
+上传到 UIAuto.dev 需要在仓库 Actions Secret 中配置 `UIAUTODEV_TOKEN`，且令牌所属的 GitHub 账号必须在服务端 `ADMIN_GITHUB_USERS` 管理员列表中。
