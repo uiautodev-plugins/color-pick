@@ -59,7 +59,9 @@ jobs:
           id="$(node -p "require('./plugin.json').id")"
           version="$(node -p "require('./plugin.json').version")"
           zip="dist/${id}-${version}.zip"
-          curl -f -sS -X POST https://get.uiauto.dev/api/v1/market/plugins \
+          # get.uiauto.dev 会 307 重定向到 download.devsleep.com，必须加 -L 跟随，
+          # 否则 curl 只拿到 307 就返回成功，插件实际没有上传。
+          curl -f -sS -L -X POST https://get.uiauto.dev/api/v1/market/plugins \
             -H "Authorization: Bearer ${UIAUTODEV_TOKEN}" \
             -F "file=@${zip}" \
             -F "changelog=${GITHUB_REF_NAME}" \
